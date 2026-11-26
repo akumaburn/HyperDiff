@@ -37,6 +37,14 @@ what pushes it past one GPU.
   y = brain(x) + program_e(x)          # e = router(x), top-k over E experts
   ```
 
+  The residual form is the compressed version of "the program transforms
+  the base weights." Computing with transformed weights,
+  `x·(W1 + A_e)`, expands to `x·W1 + x·A_e` — the brain's matmul plus the
+  program's small matmul, which is the equation above. Keeping the delta
+  as a runtime program argument instead of materializing `W1 + A_e`
+  (a full d×d matrix, ~33 MB per expert-layer) is what keeps each expert
+  at KB-scale storage and streams zero bytes per token.
+
 - **DSL constraints.** Every program in the family obeys three
   constraints:
   1. **Compressible.** Serializes in at most a few hundred KB.
