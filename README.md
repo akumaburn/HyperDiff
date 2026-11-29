@@ -65,6 +65,42 @@ discrete: v1 keeps the family fixed per layer, and a per-token program
 gate (Gumbel-softmax over the family) comes after the arguments are
 validated.
 
+## Results
+
+A decision experiment (pre-registered in `experiments/BRIEF.md`, results
+and deviations in `experiments/RESULTS.md`) ran the frozen-brain recipe
+on a 1.7B brain (Qwen3-1.7B, d=2048, L=28, bf16) across six licensed
+text domains, with rank-r program residuals (P1/P2), a full-expert MoE
+reference, and three seeds per arm. One 16 GB GPU, ~23 h total.
+
+Headline: **the domain-specific part of fine-tuning is small, shared,
+and cheap to store — and the simplest configuration wins.**
+
+- **Small.** A rank-16 per-domain residual recovers 92–99 % of the full
+  fine-tuning gain (mean 95.7 %; pre-registered bar 80 %), and the
+  recovery curve is flat from rank 4. Example, web-domain val PPL:
+  frozen brain 27.75 → full fine-tune 20.26 → rank-16 residual 20.35.
+- **Shared.** Across domains the residuals are nearly collinear: one
+  shared direction carries 62 % of the delta energy (3.7× the random
+  baseline), and pairwise domain-subspace angles average ~1°. The
+  specialization is mostly scale, not direction.
+- **Cheap.** A program pool storing 1/50.8 of a full-expert MoE's
+  parameters (8.92M vs 453.4M, toy scale) lands within 0.72 PPL points
+  of it (pre-registered bar: 1 point). Mixture val PPL, toy gpt2 brain:
+  frozen 28.07, rank-8 pool 22.80, full experts 22.08.
+- **No router needed (at this scale).** Routed 8-expert pools beat a
+  single shared residual by 0.34 % (bar: 2 %), and shared-basis vs
+  independent experts is a 0.01 % tie. The minimal configuration —
+  frozen brain plus one small shared residual — matches everything the
+  fancier arms buy at this budget, so the design's core claim stands on
+  its cheapest version.
+
+Caveats, carried in the results doc: reduced token budget (524K
+tokens/domain, parity across arms); Q5 measured at toy scale because a
+6.9B full-expert pool does not fit 16 GB; one domain-seed (web, r=64)
+diverged and is reported as-is, not re-tuned. Every per-run JSON, the
+scripts, figures, and logs are committed under `experiments/`.
+
 ## Cost math
 
 Reference shape: d=4096, d_ff=11008, L=32 layers, E=128 experts, r=32.
@@ -135,14 +171,20 @@ Candidate differentiators (to be decided):
 ## Open questions
 
 - Expressivity ceiling: how much specialization do program deltas capture
-  vs full experts at matched active compute?
+  vs full experts at matched active compute? — Answered at toy scale
+  (Results): within 0.72 PPL points of full experts at 1/50.8 storage;
+  open at 12B.
 - DSL design: which fixed program family (rank, gain, Fourier, small MLP,
   generated) hits the best compressibility-for-expressivity point, per
-  layer?
+  layer? — Partially: rank dominates here (the gain-only P3 arm
+  underfits by ~18 %), Fourier untested.
 - Router health: with a strong shared base, do experts collapse (load
-  balance) the way full-MoE experts do?
+  balance) the way full-MoE experts do? — Partially: the A6 toy pool
+  shows no collapse at convergence (routing entropy 2.07 vs max 2.08,
+  per-expert load 0.10–0.19).
 - Transfer: does the frozen-brain recipe hold at 12B scale, and at what
-  data budget?
+  data budget? — Directionally yes at 1.7B with 524K tokens/domain
+  (Results); 12B open.
 - Program gate: after arguments work, does a per-token Gumbel gate over
   the family beat a fixed per-layer family?
 - Per-expert conditioning: a global learning rate is limited by the
@@ -151,7 +193,8 @@ Candidate differentiators (to be decided):
 - Serving: batch tokens by routed program, then run the tiny op in one
   grouped kernel per expert.
 - Validation ladder: prove the mechanism at toy scale (e.g. 120M brain,
-  64 rank-16 deltas) before spending on 12B.
+  64 rank-16 deltas) before spending on 12B. — Done: 124M toy gate,
+  then the 1.7B decision experiment (Results).
 
 ## Repository layout
 
@@ -159,6 +202,13 @@ Candidate differentiators (to be decided):
 HyperDiff/
 ├── README.md              # this document
 ├── IDEA.md                # idea write-up: novelty sweep, decision experiment
+├── experiments/           # decision experiment (branch experiment/shared-residuals)
+│   ├── BRIEF.md           # pre-registered questions Q1-Q5, gates, criteria
+│   ├── RESULTS.md         # results, decisions, deviations D1-D15, budget
+│   ├── scripts/           # run_arm.py, common.py, analysis, plots
+│   ├── results/           # per-run JSONs (raw data/ and delta dumps ignored)
+│   ├── figures/           # rank curve, subspace figure
+│   └── logs/              # per-run training logs
 └── sketch/
     ├── diff_expert.py     # weight-delta reference: mechanism + cost accounting
     └── diff_program.py    # program-expert reference: 4-program DSL

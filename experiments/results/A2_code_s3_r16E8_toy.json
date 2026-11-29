@@ -1,0 +1,29 @@
+{
+ "arm": "A2",
+ "domains": [
+  "code"
+ ],
+ "seed": 3,
+ "r": 16,
+ "E": 8,
+ "kind": "toy",
+ "trainable_params": 2211840,
+ "train_tokens": 131072,
+ "zero_init_maxdiff": 0.0,
+ "wall_min": 0.053190743923187254,
+ "lr": 0.0005,
+ "micro": 2,
+ "acc": 1,
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132",
+ "ppl": {
+  "code": 6.766986820492304,
+  "mixture": 6.766986820492304
+ },
+ "expert_cosine": {
+  "mean": 0.0,
+  "max": 0.0
+ },
+ "brain_ffn_flops": 169869312,
+ "delta_flops_per_token": 8847360,
+ "delta_file": "/home/aeslampanah/Desktop/Projects/HyperDiff/experiments/results/deltas/A2_code_s3_r16E8_toy.npz"
+}

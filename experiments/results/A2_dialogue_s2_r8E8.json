@@ -1,0 +1,29 @@
+{
+ "arm": "A2",
+ "domains": [
+  "dialogue"
+ ],
+ "seed": 2,
+ "r": 8,
+ "E": 8,
+ "kind": "brain",
+ "trainable_params": 5505024,
+ "train_tokens": 524288,
+ "zero_init_maxdiff": 0.0,
+ "wall_min": 1.7892937620480855,
+ "lr": 0.0017,
+ "micro": 2,
+ "acc": 1,
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132",
+ "ppl": {
+  "dialogue": 8.419406360556911,
+  "mixture": 8.419406360556911
+ },
+ "expert_cosine": {
+  "mean": 0.0,
+  "max": 0.0
+ },
+ "brain_ffn_flops": 2113929216,
+ "delta_flops_per_token": 22020096,
+ "delta_file": "/home/aeslampanah/Desktop/Projects/HyperDiff/experiments/results/deltas/A2_dialogue_s2_r8E8.npz"
+}

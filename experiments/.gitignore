@@ -1,0 +1,5 @@
+# Raw per-run data blocks (rebuilt by prepare.py) and raw delta
+# parameter dumps (npz). All reported numbers are reproducible from
+# the committed JSONs, scripts, figures, and logs alone.
+data/
+results/deltas/

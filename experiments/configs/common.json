@@ -1,0 +1,19 @@
+{
+ "note": "Shared settings; per-arm files add the arm-specific fields.",
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132, bf16",
+ "brain": {"name": "Qwen/Qwen3-1.7B", "dtype": "bfloat16",
+           "frozen": true, "d": 2048, "d_ff": 6144, "L": 28},
+ "toy": {"name": "gpt2", "dtype": "bfloat16", "frozen": true,
+         "d": 768, "d_ff": 3072, "L": 12},
+ "data": {"train_blocks": 1024, "val_blocks": 256,
+          "block_tokens": 512, "domains": ["web", "code", "math",
+          "science", "dialogue", "lowres"],
+          "tune_blocks_web": 150},
+ "seeds": [1, 2, 3],
+ "epoch": 1,
+ "scheduler": {"type": "cosine", "warmup_frac": 0.05},
+ "grad_clip": 1.0,
+ "micro_blocks": 2,
+ "accum": 1,
+ "optimizer": {"type": "AdamW", "weight_decay": 0.0}
+}

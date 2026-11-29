@@ -1,0 +1,4 @@
+{"arm": "A3", "desc": "P1 single shared delta trained on the 6-domain mixture (Q4 comparator)",
+ "mode": "p1", "r": 16, "E": 1, "routed": false,
+ "trainable_params": 11008048,
+ "lr": 0.0005, "data": "mixture, 1024 blocks per domain"}

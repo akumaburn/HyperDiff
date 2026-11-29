@@ -1,0 +1,5 @@
+{"arm": "A6", "desc": "full-expert MoE (upcycled FFN experts), toy scale only (D3)",
+ "model": "gpt2", "E": 8, "top_k": 2, "expert": "GELU MLP",
+ "trainable_params_toy": 453427200,
+ "lr": 3e-05,
+ "data": "mixture, 256 blocks per domain (toy)"}

@@ -1,0 +1,6 @@
+{"arm": "A1", "desc": "full fine-tune of the brain",
+ "trainable_params": "all (~1.721B, exact count in result JSON)",
+ "optimizer": {"type": "CPUAdamW", "weight_decay": 0.1,
+               "fp32_master": "cpu", "params": "bf16 gpu"},
+ "lr": 1e-05, "micro_blocks": 2,
+ "gradient_checkpointing": true}

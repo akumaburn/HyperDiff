@@ -1,0 +1,4 @@
+{"arm": "A2", "desc": "P1 independent per-domain residual, single expert",
+ "mode": "p1", "r": 16, "E": 1, "routed": false,
+ "trainable_params_per_domain": 11008048,
+ "lr": 0.0005, "data": "single domain"}

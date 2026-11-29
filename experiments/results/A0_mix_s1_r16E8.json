@@ -1,0 +1,33 @@
+{
+ "arm": "A0",
+ "domains": [
+  "web",
+  "code",
+  "math",
+  "science",
+  "dialogue",
+  "lowres"
+ ],
+ "seed": 1,
+ "r": 16,
+ "E": 8,
+ "kind": "brain",
+ "trainable_params": 0,
+ "train_tokens": 3145728,
+ "zero_init_maxdiff": null,
+ "wall_min": 8.277098337809245e-06,
+ "lr": 0.0,
+ "micro": 2,
+ "acc": 1,
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132",
+ "ppl": {
+  "web": 27.754850382085543,
+  "code": 5.276440415475198,
+  "math": 9.42948929318614,
+  "science": 15.935989112036767,
+  "dialogue": 16.189183904866457,
+  "lowres": 12.999972122631199,
+  "mixture": 12.910778105213302
+ },
+ "brain_ffn_flops": 2113929216
+}

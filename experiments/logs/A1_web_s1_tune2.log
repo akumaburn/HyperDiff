@@ -1,0 +1,12 @@
+step 16 loss 3.2738 tok/s 160
+step 32 loss 2.5329 tok/s 158
+step 48 loss 2.6088 tok/s 158
+step 50 loss 3.5716 tok/s 158
+step 16 loss 3.2732 tok/s 158
+step 32 loss 2.5288 tok/s 159
+step 48 loss 2.6075 tok/s 158
+step 50 loss 3.5721 tok/s 158
+step 16 loss 3.2727 tok/s 125
+step 32 loss 2.5291 tok/s 134
+step 48 loss 2.6078 tok/s 137
+step 50 loss 3.5724 tok/s 138
