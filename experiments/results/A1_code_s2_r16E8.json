@@ -1,0 +1,23 @@
+{
+ "arm": "A1",
+ "domains": [
+  "code"
+ ],
+ "seed": 2,
+ "r": 16,
+ "E": 8,
+ "kind": "fullft",
+ "trainable_params": 1720574976,
+ "train_tokens": 524288,
+ "zero_init_maxdiff": null,
+ "wall_min": 55.81157987515132,
+ "lr": 1e-05,
+ "micro": 1,
+ "acc": 2,
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132",
+ "ppl": {
+  "code": 3.9647958817644264,
+  "mixture": 3.9647958817644264
+ },
+ "brain_ffn_flops": 2113929216
+}

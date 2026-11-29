@@ -1,0 +1,29 @@
+{
+ "arm": "A2",
+ "domains": [
+  "lowres"
+ ],
+ "seed": 2,
+ "r": 4,
+ "E": 8,
+ "kind": "brain",
+ "trainable_params": 2752512,
+ "train_tokens": 524288,
+ "zero_init_maxdiff": 0.0,
+ "wall_min": 1.954935602347056,
+ "lr": 0.0017,
+ "micro": 2,
+ "acc": 1,
+ "hardware": "1x RTX 5080 Laptop (16GB), torch 2.15.0+cu132",
+ "ppl": {
+  "lowres": 9.192004027247041,
+  "mixture": 9.192004027247041
+ },
+ "expert_cosine": {
+  "mean": 0.0,
+  "max": 0.0
+ },
+ "brain_ffn_flops": 2113929216,
+ "delta_flops_per_token": 11010048,
+ "delta_file": "/home/aeslampanah/Desktop/Projects/HyperDiff/experiments/results/deltas/A2_lowres_s2_r4E8.npz"
+}

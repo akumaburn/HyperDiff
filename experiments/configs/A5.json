@@ -1,0 +1,6 @@
+{"arm": "A5", "desc": "P2 shared-basis routed residual, E=8 top-2",
+ "mode": "p2", "r": 16, "E": 8, "routed": true, "top_k": 2,
+ "router_aux_weight": 0.01,
+ "trainable_params": 56426496,
+ "lr": 0.0005, "router_lr": 0.001,
+ "data": "mixture, 1024 blocks per domain"}
